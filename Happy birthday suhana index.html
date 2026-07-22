@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Suhana!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+
+        h2 {
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ffb6c1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        button {
+            background-color: #ff6b8b;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #ff477e;
+        }
+
+        .error-msg {
+            color: #ff3333;
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .interactive-box {
+            cursor: pointer;
+            padding: 20px;
+            background: #fff0f3;
+            border: 2px dashed #ffb6c1;
+            border-radius: 12px;
+            margin-top: 15px;
+            color: #d63384;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .interactive-box:hover {
+            transform: scale(1.03);
+        }
+
+        .answer-text {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+        <!-- Step 1: Password Screen -->
+        <div id="password-screen">
+            <h2>🔒 Enter Password</h2>
+            <p style="margin-bottom: 15px; color: #666; font-size: 14px;">Hint: Special date!</p>
+            <input type="password" id="pass-input" placeholder="Enter password...">
+            <button onclick="checkPassword()">Unlock</button>
+            <div id="error" class="error-msg">Incorrect password, try again!</div>
+        </div>
+
+        <!-- Step 2: Interactive Sequence Screen -->
+        <div id="interactive-screen" class="hidden">
+            <h2 id="screen-title">Reason #1</h2>
+            <div class="interactive-box" id="prompt-box" onclick="revealReason()">
+                Why are you my best friend? 🤔
+            </div>
+            <div id="answer-container" class="hidden">
+                <p class="answer-text" id="answer-text"></p>
+                <button style="margin-top: 20px;" onclick="nextStep()">Next ❤️</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Final Birthday Message Screen -->
+        <div id="final-screen" class="hidden">
+            <h2>🎉 Happy Birthday, Suhana! 🎂</h2>
+            <p style="color: #555; line-height: 1.6; margin-top: 15px; font-size: 14px;">
+                My dearest Suhana, words cannot express how truly grateful I am to have you in my life. You bring so much brightness, warmth, and genuine happiness to everyone around you. Thank you for always being my rock, my safe place, and the person who truly understands me. May this year bring you closer to all your dreams, fill your days with endless laughter, and surround you with all the love you so deeply deserve. Have the most magical birthday ever! 💖✨🥂
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Password set to 2207
+        const correctPassword = "2207"; 
+
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        // Array storing reasons and answers mapped to each step
+        const stepsData = {
+            1: {
+                prompt: "Why are you my best friend? 🤔",
+                answer: "Because of your behavior! 🥰 (Always keeping me grounded and smiling)"
+            },
+            2: {
+                prompt: "What makes you irreplaceable? ✨",
+                answer: "Because of your way to support! 🤝 (Always standing by my side through thick and thin)"
+            },
+            3: {
+                prompt: "Why do you mean so much to me? 💖",
+                answer: "Because you entered in my life and made my life even better! 🌟"
+            }
+        };
+
+        function checkPassword() {
+            const userInput = document.getElementById("pass-input").value.trim();
+            const errorDiv = document.getElementById("error");
+
+            if (userInput === correctPassword) {
+                document.getElementById("password-screen").classList.add("hidden");
+                document.getElementById("interactive-screen").classList.remove("hidden");
+                updateStepView();
+            } else {
+                errorDiv.style.display = "block";
+                document.getElementById("pass-input").value = "";
+            }
+        }
+
+        function revealReason() {
+            document.getElementById("answer-text").innerText = stepsData[currentStep].answer;
+            document.getElementById("prompt-box").style.display = "none";
+            document.getElementById("answer-container").classList.remove("hidden");
+        }
+
+        function nextStep() {
+            currentStep++;
+            if (currentStep <= totalSteps) {
+                updateStepView();
+                document.getElementById("prompt-box").style.display = "block";
+                document.getElementById("answer-container").classList.add("hidden");
+            } else {
+                document.getElementById("interactive-screen").classList.add("hidden");
+                document.getElementById("final-screen").classList.remove("hidden");
+            }
+        }
+
+        function updateStepView() {
+            document.getElementById("screen-title").innerText = `Reason #${currentStep}`;
+            document.getElementById("prompt-box").innerText = stepsData[currentStep].prompt;
+        }
+    </script>
+</body>
+</html>
